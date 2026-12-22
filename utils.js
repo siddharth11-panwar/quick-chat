@@ -1,7 +1,6 @@
-export function formatMessageTime(date){
-    return new Date(date).toLocaleTimeString("en-US",{
-        hour : "2-digit",
-        minute : "2-digit",
-        hours12 :false,
-    })
+import jwt from "jsonwebtoken";
+
+export const generateToken = (userId)=>{
+    const token = jwt.sign({userId}, process.env.JWT_SECRET);
+    return token;
 }
