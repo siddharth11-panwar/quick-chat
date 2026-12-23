@@ -1,16 +1,16 @@
 # QuickChat 💬
 
-QuickChat is a real-time chat application built to make conversations fast, simple, and smooth. The goal was to create something that feels like modern messaging apps — instant updates, clean UI, and reliable backend handling while keeping the codebase scalable and easy to understand.
+QuickChat is a real-time chat application built to make conversations fast, simple, and smooth. The goal was to create something that feels like modern messaging apps — instant updates, clean UI, and reliable backend handling while keeping the codebase easy to understand.
 
-This project helped me understand how real-time systems actually work behind the scenes, especially with WebSockets and session handling.
+This project helped me understand how real-time systems actually work behind the scenes, especially with WebSockets.
 
 ## Features
 
-- Real-time messaging using Socket.IO for instant communication  
-- Secure user authentication with session-based login system  
+- Real-time messaging using Socket.IO
+- Secure user authentication with JWT
 - One-to-one chat with persistent message storage in MongoDB  
-- Image sharing support using Multer and Cloudinary integration  
-- Clean, responsive UI with a scalable backend structure (routes, controllers, middleware)  
+- Image sharing support using Cloudinary integration  
+- Responsive UI with a backend structure (routes, controllers, middleware)  
 
 ## Why I built this
 
@@ -18,21 +18,21 @@ I wanted to go beyond basic CRUD apps and build something that actually feels �
 
 - Real-time communication  
 - State synchronization between users  
-- Backend architecture at scale  
+- Backend architecture
 - Handling multiple users concurrently  
 
 ## 🛠 Tech Stack
 
-**Frontend:**  React, Tailwind CSS, Axios  
+**Frontend:**  React, Vite, Tailwind CSS, Axios  
 
-**Backend:** Node.js, Express.js, Socket.IO, Multer (file uploads)  
+**Backend:** Node.js, Express.js, Socket.IO  
 
 **Database:** MongoDB, Mongoose  
 
-**Authentication & Sessions:** Express Session, connect-mongo (MongoDB session store), bcrypt (password hashing)  
+**Authentication:** JWT, bcrypt (password hashing)  
 
 **Other Tools & Utilities:** 
-dotenv (environment variables), CORS, Nodemon(development) 
+Cloudinary, dotenv (environment variables), CORS, Nodemon(development) 
 
 ## Screenshots
 
@@ -47,19 +47,57 @@ dotenv (environment variables), CORS, Nodemon(development)
 
 ## How it works
 
-- When a user logs in, a session is created and stored in MongoDB  
+- When a user logs in, the server issues a JWT, which the client sends with every request  
 - Socket.IO establishes a persistent connection between client and server  
 - When a message is sent:  
-  - It is emitted via socket  
+  - It is sent to the server through the REST API  
   - Stored in the database  
-  - Instantly delivered to the receiver  
-- If the receiver is offline, messages are fetched when they reconnect  
+  - Instantly delivered to the receiver over Socket.IO  
+- If the receiver is offline, messages are fetched when they return and open the chat
+
+## Run locally
+
+Create `server/.env`:
+
+```
+MONGODB_URI=
+JWT_SECRET=
+SESSION_SECRET=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+FRONTEND_URL=http://localhost:5173
+PORT=5001
+```
+
+Create `client/.env`:
+
+```
+VITE_BACKEND_URL=http://localhost:5001
+```
+
+Start the backend:
+
+```
+cd server
+npm install
+npm run server
+```
+
+In a second terminal, start the frontend:
+
+```
+cd client
+npm install
+npm run dev
+```
 
 ## Deployment
 
 - Frontend → Vercel
-- Backend → Render 
+- Backend → Render
 
 ## Final thoughts
 
 This project was a big step forward for me in understanding how real-time applications actually work. It’s not just about sending messages — it’s about managing connections, syncing data, and making everything feel instant.
+
