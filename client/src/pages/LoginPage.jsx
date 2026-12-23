@@ -21,7 +21,7 @@ const LoginPage = () => {
         if (isPasswordTooShort) return;
         if (currState === "Sign Up") {
             if (!isDataSubmitted) {
-                setIsDataSubmitted(true); t
+                setIsDataSubmitted(true);
                 return;
             }
 
